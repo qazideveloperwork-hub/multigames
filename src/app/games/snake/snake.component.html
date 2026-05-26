@@ -1,0 +1,41 @@
+<section class="game-screen">
+  <nav class="subnav">
+    <button class="ghost-btn" type="button" (click)="back.emit()">Back</button>
+    <h1>Snake</h1>
+    <button class="ghost-btn" type="button" (click)="resetSnake(); startSnake()">Reset</button>
+  </nav>
+
+  <div class="score-strip">
+    <div><span>Score</span><strong>{{ snakeScore }}</strong></div>
+    <div><span>Speed</span><strong>{{ 260 - snakeSpeed }}</strong></div>
+    <div><span>High</span><strong>{{ snakeHighScore }}</strong></div>
+  </div>
+
+  <div
+    class="snake-board"
+    (pointerdown)="onSwipeStart($event)"
+    (pointerup)="onSwipeEnd($event)">
+    <ng-container *ngFor="let y of range(snakeSize)">
+      <span
+        *ngFor="let x of range(snakeSize)"
+        class="snake-cell"
+        [ngClass]="snakeCellClass(x, y)">
+      </span>
+    </ng-container>
+    <div class="snake-overlay" *ngIf="snakePaused || snakeGameOver">
+      <strong>{{ snakeGameOver ? 'Game Over' : 'Paused' }}</strong>
+    </div>
+  </div>
+
+  <div class="snake-controls">
+    <button class="arcade-btn lime" type="button" (click)="toggleSnakePause()">{{ snakePaused ? 'Resume' : 'Pause' }}</button>
+    <button class="arcade-btn cyan" type="button" (click)="resetSnake(); startSnake()">Restart</button>
+  </div>
+
+  <div class="dpad">
+    <button type="button" (click)="changeDirection('up')">Up</button>
+    <button type="button" (click)="changeDirection('left')">Left</button>
+    <button type="button" (click)="changeDirection('right')">Right</button>
+    <button type="button" (click)="changeDirection('down')">Down</button>
+  </div>
+</section>

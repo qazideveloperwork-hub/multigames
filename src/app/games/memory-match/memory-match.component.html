@@ -1,0 +1,31 @@
+<section class="game-screen">
+  <nav class="subnav">
+    <button class="ghost-btn" type="button" (click)="back.emit()">Back</button>
+    <h1>Memory Match</h1>
+    <button class="ghost-btn" type="button" (click)="startMemoryLevel(memoryLevel)">Reset</button>
+  </nav>
+
+  <div class="score-strip memory-stats">
+    <div><span>Level</span><strong>{{ memoryLevel }}</strong></div>
+    <div><span>Timer</span><strong>{{ memoryTime }}s</strong></div>
+    <div><span>Moves</span><strong>{{ memoryMoves }}</strong></div>
+    <div><span>Pairs</span><strong>{{ matchedMemoryPairs }}</strong></div>
+  </div>
+
+  <p class="game-message">{{ memoryMessage }}</p>
+
+  <div class="memory-grid" [class.large]="memoryCards.length > 16">
+    <button
+      *ngFor="let card of memoryCards"
+      type="button"
+      class="memory-card"
+      [class.flipped]="card.flipped || card.matched"
+      [class.matched]="card.matched"
+      (click)="flipCard(card)">
+      <span class="card-face card-front">?</span>
+      <span class="card-face card-back" [ngClass]="card.color">{{ card.icon }}</span>
+    </button>
+  </div>
+
+  <button class="arcade-btn yellow wide" type="button" (click)="nextMemoryLevel()">Next Level</button>
+</section>

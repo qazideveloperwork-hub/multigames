@@ -1,0 +1,74 @@
+<ion-app>
+  <ion-content [fullscreen]="true" class="arcade-shell">
+    <section
+      class="loading-screen"
+      *ngIf="showLoading"
+      (pointerdown)="resumeLoadingMusic()"
+      (click)="resumeLoadingMusic()">
+      <div class="loading-card">
+        <img src="assets/logo.png" alt="RianovaX Logo">
+        <div class="loader-orbit" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <p class="eyebrow">Neon Arcade</p>
+        <h1>Loading</h1>
+        <div class="loading-track">
+          <span [style.width.%]="loadingProgress"></span>
+        </div>
+        <div class="loading-meta">
+          <strong>{{ loadingProgress }}%</strong>
+          <small>{{ loadingMessage }}</small>
+        </div>
+        <button class="sound-start" type="button" (click)="resumeLoadingMusic()">{{ loadingSoundHint }}</button>
+      </div>
+    </section>
+
+    <header class="topbar" *ngIf="!showLoading">
+      <button class="brand" type="button" (click)="openView('hub')">
+        <img src="assets/logo.png" alt="Logo">
+      </button>
+      <div class="wallet">
+        <span>Coins</span>
+        <strong>{{ coins }}</strong>
+      </div>
+    </header>
+
+    <main class="screen" *ngIf="!showLoading">
+      <section *ngIf="view === 'hub'" class="hub">
+        <div class="hero-panel">
+          <div>
+            <p class="eyebrow">Three games. One neon cabinet.</p>
+            <h1>Ready for your next challenge?</h1>
+            <p class="hero-copy">Play Tic Tac Toe, Memory Match, and Snake in one Ionic 6 Angular arcade.</p>
+          </div>
+          <button class="arcade-btn cyan" type="button" (click)="openView('tic')">Quick Play</button>
+        </div>
+
+        <div class="game-grid">
+          <article class="game-card" *ngFor="let game of games" [ngClass]="game.accent">
+            <div class="game-art">
+              <img [src]="game.image" [alt]="game.title">
+            </div>
+            <div class="game-copy">
+              <h2>{{ game.title }}</h2>
+              <p>{{ game.description }}</p>
+              <button
+                class="arcade-btn"
+                [ngClass]="game.accent"
+                type="button"
+                (click)="openView(game.id)">
+                Play Now
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <app-tic-tac-toe *ngIf="view === 'tic'" (back)="openView('hub')" (coinsEarned)="addCoins($event)"></app-tic-tac-toe>
+      <app-memory-match *ngIf="view === 'memory'" (back)="openView('hub')" (coinsEarned)="addCoins($event)"></app-memory-match>
+      <app-snake *ngIf="view === 'snake'" (back)="openView('hub')" (coinsEarned)="addCoins($event)"></app-snake>
+    </main>
+  </ion-content>
+</ion-app>

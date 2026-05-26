@@ -1,0 +1,40 @@
+<section class="game-screen">
+  <nav class="subnav">
+    <button class="ghost-btn" type="button" (click)="back.emit()">Back</button>
+    <h1>Tic Tac Toe</h1>
+    <button class="ghost-btn" type="button" (click)="resetTic()">Reset</button>
+  </nav>
+
+  <div class="control-row">
+    <button type="button" [class.active]="ticMode === 'pvp'" (click)="setTicMode('pvp')">Player vs Player</button>
+    <button type="button" [class.active]="ticMode === 'ai'" (click)="setTicMode('ai')">Player vs AI</button>
+  </div>
+  <div class="control-row compact">
+    <button type="button" [class.active]="ticDifficulty === 'easy'" (click)="setDifficulty('easy')">Easy</button>
+    <button type="button" [class.active]="ticDifficulty === 'medium'" (click)="setDifficulty('medium')">Medium</button>
+    <button type="button" [class.active]="ticDifficulty === 'hard'" (click)="setDifficulty('hard')">Hard</button>
+  </div>
+
+  <div class="score-strip">
+    <div><span>Player X</span><strong>{{ ticScores.x }}</strong></div>
+    <div><span>Draws</span><strong>{{ ticScores.draws }}</strong></div>
+    <div><span>{{ ticMode === 'ai' ? 'CPU O' : 'Player O' }}</span><strong>{{ ticScores.o }}</strong></div>
+  </div>
+
+  <div class="status-panel">
+    <span>{{ ticWinner ? 'Round Result' : 'Current Turn' }}</span>
+    <strong>{{ ticWinner ? (ticWinner === 'Draw' ? 'Draw Game' : ticWinner + ' Wins') : ticTurn }}</strong>
+  </div>
+
+  <div class="tic-board">
+    <button
+      *ngFor="let cell of ticBoard; let i = index"
+      type="button"
+      class="tic-cell"
+      [class.x]="cell === 'X'"
+      [class.o]="cell === 'O'"
+      (click)="playTic(i)">
+      {{ cell }}
+    </button>
+  </div>
+</section>
